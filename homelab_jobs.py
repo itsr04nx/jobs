@@ -656,8 +656,9 @@ DASHBOARD_HTML = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scheduled Jobs &amp; Audit | Rohan Run Place</title>
-<link rel="stylesheet" href="https://ui.rohan.run.place/run-ui.css?v=20261204_icons">
-<script src="https://ui.rohan.run.place/run-ui.js?v=20261204_icons" defer></script>
+<link rel="stylesheet" href="https://ui.rohan.run.place/run-ui.css?v=20261221_global">
+  <script>(function(){try{var c=document.cookie,s=c.indexOf("rui_theme=dark")!==-1?"dark":c.indexOf("rui_theme=light")!==-1?"light":localStorage.getItem("rui-theme"),t=(s==="dark"||s==="light")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script src="https://ui.rohan.run.place/run-ui.js?v=20261221_global" defer></script>
 <link rel="stylesheet" href="https://ui.rohan.run.place/run-ui-loader.css?v=20261219">
 <script src="https://ui.rohan.run.place/run-ui-loader.js?v=20261219" defer></script>
 <style>
@@ -671,8 +672,8 @@ DASHBOARD_HTML = """<!doctype html>
   .jobs-tab.active { background:#2563eb; border-color:#2563eb; color:#fff; }
   .jobs-mono { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:.78rem; }
   .rui-icon-actions { display:inline-flex; align-items:center; gap:4px; flex-wrap:nowrap; }
-  .rui-icon-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; padding:0; border:none !important; background:transparent !important; border-radius:6px; color:#475569; cursor:pointer; text-decoration:none; transition:background-color .15s ease, color .15s ease; }
-  .rui-icon-btn:hover { background:#f1f5f9 !important; color:#0f172a; }
+  .rui-icon-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; padding:0; border:none !important; background:transparent !important; border-radius:6px; color:var(--rui-text-secondary,#475569); cursor:pointer; text-decoration:none; transition:background-color .15s ease, color .15s ease; }
+  .rui-icon-btn:hover { background:var(--rui-surface-subtle,#f1f5f9) !important; color:var(--rui-text,#0f172a); }
   .rui-icon-btn svg { width:16px; height:16px; display:block; flex-shrink:0; }
   .rui-icon-btn-primary { color:#2563eb; }
   .rui-icon-btn-primary:hover { background:#eff6ff !important; color:#1d4ed8; }
