@@ -43,6 +43,7 @@ CUSTOM_PREFIXES = (
     "mailstack-",
     "opencode-",
     "openhands-",
+    "paperclip-",
     "workspace-",
 )
 ALLOWED_SYSTEM_TIMERS = {
@@ -244,7 +245,37 @@ def _parse_show_blocks(output: str) -> Dict[str, Dict[str, str]]:
     return blocks
 
 
-def discover_systemd_timers() -> List[Dict[str, Any]]:
+_TIMERS_CACHE: Dict[str, Any] = {"ts": 0.0, "data": []}
+_TIMERS_TTL = float(os.environ.get("JOBS_TIMERS_TTL", "10"))
+_TIMERS_LOCK = threading.Lock()
+
+
+def invalidate_timers_cache() -> None:
+    """Drop the cached timer list after a control action."""
+    with _TIMERS_LOCK:
+        _TIMERS_CACHE["ts"] = 0.0
+        _TIMERS_CACHE["data"] = []
+
+
+def discover_systemd_timers(force: bool = False) -> List[Dict[str, Any]]:
+    """Cached timer discovery.
+
+    Each call runs four systemctl commands. A 10 second cache keeps page
+    views fast while staying fresh enough for a monitor.
+    """
+    now = time.time()
+    if not force:
+        with _TIMERS_LOCK:
+            if _TIMERS_CACHE["data"] and now - _TIMERS_CACHE["ts"] < _TIMERS_TTL:
+                return _TIMERS_CACHE["data"]
+    data = _discover_systemd_timers_uncached()
+    with _TIMERS_LOCK:
+        _TIMERS_CACHE["ts"] = time.time()
+        _TIMERS_CACHE["data"] = data
+    return data
+
+
+def _discover_systemd_timers_uncached() -> List[Dict[str, Any]]:
     uf_proc = _run_cmd(["systemctl", "list-unit-files", "--type=timer", "--output=json", "--no-pager"])
     unit_files: Dict[str, str] = {}
     if uf_proc.returncode == 0 and uf_proc.stdout.strip():
@@ -567,6 +598,7 @@ def control_timer(timer_unit: str, action: str, actor: str, client_ip: str) -> D
         detail = (proc.stderr or proc.stdout or "").strip() or ("Completed" if ok else f"rc={proc.returncode}")
         record_audit(actor, "run_now", timer_unit, prev_state, "triggered", client_ip, "ok" if ok else "error", detail)
         record_run_snapshot(int(time.time()), timer_unit, "systemd_timer", "ok" if ok else "failed", proc.returncode, dur, "manual", actor, detail)
+        invalidate_timers_cache()
         return {"ok": ok, "status_code": 200 if ok else 500, "detail": detail, "duration_ms": dur}
 
     if action == "disable":
@@ -574,6 +606,7 @@ def control_timer(timer_unit: str, action: str, actor: str, client_ip: str) -> D
         ok = proc.returncode == 0
         detail = (proc.stderr or proc.stdout or "").strip() or "Paused timer"
         record_audit(actor, "pause_timer", timer_unit, prev_state, "disabled/inactive", client_ip, "ok" if ok else "error", detail)
+        invalidate_timers_cache()
         return {"ok": ok, "status_code": 200 if ok else 500, "detail": detail}
 
     if action == "enable":
@@ -581,6 +614,7 @@ def control_timer(timer_unit: str, action: str, actor: str, client_ip: str) -> D
         ok = proc.returncode == 0
         detail = (proc.stderr or proc.stdout or "").strip() or "Resumed timer"
         record_audit(actor, "resume_timer", timer_unit, prev_state, "enabled/active", client_ip, "ok" if ok else "error", detail)
+        invalidate_timers_cache()
         return {"ok": ok, "status_code": 200 if ok else 500, "detail": detail}
 
     return {"ok": False, "status_code": 400, "error": "Unsupported action"}
@@ -624,6 +658,8 @@ DASHBOARD_HTML = """<!doctype html>
 <title>Scheduled Jobs &amp; Audit | Rohan Run Place</title>
 <link rel="stylesheet" href="https://ui.rohan.run.place/run-ui.css?v=20261204_icons">
 <script src="https://ui.rohan.run.place/run-ui.js?v=20261204_icons" defer></script>
+<link rel="stylesheet" href="https://ui.rohan.run.place/run-ui-loader.css?v=20261219">
+<script src="https://ui.rohan.run.place/run-ui-loader.js?v=20261219" defer></script>
 <style>
   .jobs-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:20px; }
   .jobs-kpi { background:var(--rui-surface,#fff); border:1px solid var(--rui-border,#e2e8f0); border-radius:var(--rui-radius-lg,12px); padding:16px 18px; }
