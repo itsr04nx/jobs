@@ -656,6 +656,9 @@ DASHBOARD_HTML = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scheduled Jobs &amp; Audit | Rohan Run Place</title>
+<link rel="icon" type="image/png" sizes="32x32" href="https://ui.rohan.run.place/brand/assets/jobs/favicon-32.png">
+  <link rel="icon" type="image/x-icon" href="https://ui.rohan.run.place/brand/assets/jobs/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://ui.rohan.run.place/brand/assets/jobs/apple-touch-icon.png">
 <link rel="stylesheet" href="https://ui.rohan.run.place/run-ui.css?v=20261221_global">
   <script>(function(){try{var c=document.cookie,s=c.indexOf("rui_theme=dark")!==-1?"dark":c.indexOf("rui_theme=light")!==-1?"light":localStorage.getItem("rui-theme"),t=(s==="dark"||s==="light")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <script src="https://ui.rohan.run.place/run-ui.js?v=20261221_global" defer></script>
