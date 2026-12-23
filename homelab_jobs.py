@@ -731,7 +731,7 @@ DASHBOARD_HTML = """<!doctype html>
 <body class="rui-page">
   <header class="rui-navbar rui-navbar-brand">
     <a class="rui-brand" href="/">
-      <div class="rui-brand-logo">⏱</div>
+      <div class="rui-brand-logo" style="background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important;width:34px;height:34px;"><img src="https://ui.rohan.run.place/brand/assets/jobs/icon-128.png" width="34" height="34" alt="" style="display:block;width:34px;height:34px;object-fit:contain;" /></div>
       <div>
         <div class="rui-brand-title">Scheduled Jobs &amp; Audit</div>
         <div class="rui-brand-sub"><span class="rui-dot rui-dot-success"></span> Internal Control Plane</div>
