@@ -689,6 +689,40 @@ DASHBOARD_HTML = """<!doctype html>
   .jobs-modal-card { width:100%; max-width:860px; max-height:85vh; display:flex; flex-direction:column; background:#fff; border:1px solid #e2e8f0; border-radius:14px; box-shadow:0 24px 60px rgba(15,23,42,.22); overflow:hidden; }
   .jobs-modal-head { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid #e2e8f0; }
   .jobs-modal-body { padding:16px 20px; overflow:auto; background:#0f172a; color:#e2e8f0; font-family:ui-monospace,monospace; font-size:.78rem; line-height:1.5; white-space:pre-wrap; }
+
+  /* Matte Black Fix v2 — jobs */
+  html[data-theme="dark"] .jobs-modal { background: var(--rui-backdrop, rgba(0,0,0,0.78)) !important; }
+  html[data-theme="dark"] .jobs-modal-card {
+    background: var(--rui-surface, #0c0c10) !important;
+    border-color: var(--rui-border, #22222c) !important;
+    color: var(--rui-text, #f4f4f6) !important;
+    box-shadow: var(--rui-shadow-md) !important;
+  }
+  html[data-theme="dark"] .jobs-modal-head {
+    background: var(--rui-surface-subtle, #141419) !important;
+    border-bottom-color: var(--rui-border, #22222c) !important;
+    color: var(--rui-text, #f4f4f6) !important;
+  }
+  html[data-theme="dark"] .jobs-modal-head h2,
+  html[data-theme="dark"] .jobs-modal-head h3,
+  html[data-theme="dark"] .jobs-modal-head strong,
+  html[data-theme="dark"] .jobs-modal-head div {
+    color: var(--rui-text, #f4f4f6) !important;
+  }
+  html[data-theme="dark"] .jobs-modal-body {
+    background: var(--rui-code-bg, #09090c) !important;
+    color: var(--rui-text, #f4f4f6) !important;
+  }
+  html[data-theme="dark"] .jobs-tab {
+    background: var(--rui-surface, #0c0c10) !important;
+    border-color: var(--rui-border, #22222c) !important;
+    color: var(--rui-text-secondary, #c2c2cc) !important;
+  }
+  html[data-theme="dark"] .jobs-tab.active {
+    background: var(--rui-primary-soft, rgba(59,130,246,0.14)) !important;
+    border-color: var(--rui-primary-border, rgba(96,165,250,0.3)) !important;
+    color: var(--rui-primary-hover, #60a5fa) !important;
+  }
 </style>
 </head>
 <body class="rui-page">
