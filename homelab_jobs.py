@@ -659,9 +659,9 @@ DASHBOARD_HTML = """<!doctype html>
 <link rel="icon" type="image/png" sizes="32x32" href="https://ui.rohan.run.place/brand/assets/jobs/favicon-32.png">
   <link rel="icon" type="image/x-icon" href="https://ui.rohan.run.place/brand/assets/jobs/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="https://ui.rohan.run.place/brand/assets/jobs/apple-touch-icon.png">
-<link rel="stylesheet" href="https://ui.rohan.run.place/run-ui.css?v=20261221_global">
+<link rel="stylesheet" href="https://ui.rohan.run.place/run-ui.css?v=20261223_global2">
   <script>(function(){try{var c=document.cookie,s=c.indexOf("rui_theme=dark")!==-1?"dark":c.indexOf("rui_theme=light")!==-1?"light":localStorage.getItem("rui-theme"),t=(s==="dark"||s==="light")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<script src="https://ui.rohan.run.place/run-ui.js?v=20261221_global" defer></script>
+<script src="https://ui.rohan.run.place/run-ui.js?v=20261223_global2" defer></script>
 <link rel="stylesheet" href="https://ui.rohan.run.place/run-ui-loader.css?v=20261219">
 <script src="https://ui.rohan.run.place/run-ui-loader.js?v=20261219" defer></script>
 <style>
@@ -726,6 +726,21 @@ DASHBOARD_HTML = """<!doctype html>
     border-color: var(--rui-primary-border, rgba(96,165,250,0.3)) !important;
     color: var(--rui-primary-hover, #60a5fa) !important;
   }
+
+    .rui-navbar-brand .rui-theme-toggle { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #fff; }
+    .rui-navbar-brand .rui-theme-toggle:hover { background: rgba(255,255,255,0.24); color: #fff; }
+    html[data-theme="dark"] .rui-navbar-brand .rui-theme-toggle { background: #141419; border-color: #22222c; color: #f4f4f6; }
+    html[data-theme="dark"] .rui-icon-btn-primary:hover { background: rgba(59,130,246,0.18) !important; color: #93c5fd !important; }
+    html[data-theme="dark"] .rui-icon-btn-success:hover { background: rgba(34,197,94,0.18) !important; color: #86efac !important; }
+    html[data-theme="dark"] .rui-icon-btn-danger:hover { background: rgba(239,68,68,0.18) !important; color: #fca5a5 !important; }
+    html[data-theme="dark"] .jobs-kpi { background: #0c0c10 !important; border-color: #22222c !important; }
+    html[data-theme="dark"] .jobs-kpi-val { color: #f4f4f6 !important; }
+    html[data-theme="dark"] .jobs-tab.active { background: #2563eb !important; border-color: #3b82f6 !important; color: #ffffff !important; }
+    html[data-theme="dark"] .rui-badge-success { background: rgba(34,197,94,0.16) !important; color: #86efac !important; }
+    html[data-theme="dark"] .rui-badge-danger { background: rgba(239,68,68,0.16) !important; color: #fca5a5 !important; }
+    html[data-theme="dark"] .rui-badge-warning { background: rgba(245,158,11,0.16) !important; color: #fcd34d !important; }
+    html[data-theme="dark"] .rui-badge-primary { background: rgba(59,130,246,0.16) !important; color: #93c5fd !important; }
+    html[data-theme="dark"] .rui-badge-neutral { background: #1a1a22 !important; color: #d4d4dc !important; }
 </style>
 </head>
 <body class="rui-page">
